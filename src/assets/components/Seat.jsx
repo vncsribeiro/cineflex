@@ -28,7 +28,13 @@ const SeatItem = styled.li`
 
         background-color: ${(props) => {
             if (!props.$available) return '#FBE192';
-            if(props.$selected) return '#8DD7CF';
+            if (props.$selected) return '#8DD7CF';
             return '#808F9D'
+        }};
+
+        border: 1px solid ${(props) => {
+            if (!props.$available) return '#F7C52B';
+            if (props.$selected) return '#1AAE9E';
+            return '#7B8B99'
         }};
 `

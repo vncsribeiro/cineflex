@@ -24,6 +24,11 @@ export default function Seats() {
 
 
     function handleSelect(selectedSeat) {
+        if (!selectedSeat.isAvailable) {
+            alert("Esse assento não está disponível");
+            return;
+        }
+        
         setSeatsSelected([...seatsSelected, selectedSeat])
         console.log(seatsSelected)
     }
@@ -99,7 +104,7 @@ const Wrapper = styled.div`
     display: flex;
     justify-content: center;
     width: 100%;
-    gap: 60px;
+    gap: 40px;
     margin-top: 25px;
     font-size: 13px;
     font-family: 'Roboto', sans-serif;
