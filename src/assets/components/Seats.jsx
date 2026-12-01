@@ -23,16 +23,7 @@ export default function Seats() {
     }, []);
 
 
-    function handleSelect(selectedSeat) {
-        if (!selectedSeat.isAvailable) {
-            alert("Esse assento não está disponível");
-            return;
-        }
-        
-        setSeatsSelected([...seatsSelected, selectedSeat])
-        console.log(seatsSelected)
-    }
-
+   
 
     return (
         <>
@@ -44,10 +35,8 @@ export default function Seats() {
                     <Seat
                         seat={seat}
                         key={index}
-                        $available={seat.isAvailable}
-                        handleSelect={handleSelect}
-                        $selected={seatsSelected}
                         seatsSelected={seatsSelected}
+                        setSeatsSelected={setSeatsSelected}
                     />
 
                 ))}
