@@ -49,15 +49,15 @@ export default function Seats() {
             </List>
             <Wrapper>
                 <div>
-                    <div>0</div>
+                    <Selected></Selected>
                     <p>Selecionado</p>
                 </div>
                 <div>
-                    <div></div>
+                    <Available></Available>
                     <p>Disponível</p>
                 </div>
                 <div>
-                    <div></div>
+                    <Unavailable></Unavailable>
                     <p>Indisponível</p>
                 </div>
             </Wrapper>
@@ -99,7 +99,8 @@ const Wrapper = styled.div`
     display: flex;
     justify-content: center;
     width: 100%;
-    gap: 7px;
+    gap: 60px;
+    margin-top: 25px;
     font-size: 13px;
     font-family: 'Roboto', sans-serif;
     font-weight: 400;
@@ -110,5 +111,27 @@ const Wrapper = styled.div`
         flex-direction: column;
         justify-content: center;
         align-items: center;
+        margin-bottom: 8px;
     }
+`
+const Selected = styled.div`
+    background-color: #8DD7CF;
+    width: 25px;
+    height: 25px;
+    border: 1px solid #1AAE9E;
+    border-radius: 50%;
+`
+const Available = styled.div`
+    background-color: #808F9D;
+    width: 25px;
+    height: 25px;
+    border: 1px solid #7B8B99;
+    border-radius: 50%;
+`
+const Unavailable = styled.div`
+    background-color: #FBE192;
+    width: 25px;
+    height: 25px;
+    border: 1px solid #F7C52B;
+    border-radius: 50%;
 `
