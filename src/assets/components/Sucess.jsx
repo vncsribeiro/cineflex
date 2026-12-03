@@ -27,9 +27,11 @@ export default function Success() {
                 <p>{location.state.cpf}</p>
             </Wrapper>
 
-            <Button>
-                <button>Voltar pra Home</button>
-            </Button>
+            <Link to='/'>
+                <Button>
+                    <button>Voltar pra Home</button>
+                </Button>
+            </Link>
        </>
     );
 }
