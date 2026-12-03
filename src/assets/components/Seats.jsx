@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 import Seat from "./Seat";
+import Forms from "./Forms";
+import Footer from "./Footer";
 
 
 export default function Seats() {
@@ -10,13 +12,15 @@ export default function Seats() {
     const URL = 'https://mock-api.driven.com.br/api/v7/cineflex/showtimes';
     const [seats, setSeats] = useState([]);
     const [seatsSelected, setSeatsSelected] = useState([]);
+    const [poster, setPoster] = useState(null);
 
+    
 
     useEffect(() => {
         const promise = axios.get(`${URL}/${idSession}/seats`)
 
         promise.then(res => {
-
+            setPoster(res.data)
             setSeats(res.data.seats)
         })
 
@@ -55,6 +59,17 @@ export default function Seats() {
                     <p>Indisponível</p>
                 </div>
             </Wrapper>
+
+            <Forms />
+            {poster && (
+                <Footer 
+                    posterURL={poster.movie.posterURL} 
+                    title={poster.movie.title}
+                    weekday={poster.day.weekday}
+                    time={poster.name}
+                />
+            )}
+
         </>
     );
 }

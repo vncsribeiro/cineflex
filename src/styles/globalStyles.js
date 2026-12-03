@@ -28,6 +28,7 @@ footer, header, hgroup, menu, nav, section {
 }
 body {
 	line-height: 1;
+	padding-bottom: 100px;
 }
 ol, ul {
 	list-style: none;
