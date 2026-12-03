@@ -7,7 +7,7 @@ export default function Success() {
    
 
     return (
-       <>
+       <Container>
             <Title>
                 Pedido feito com sucesso!
             </Title>
@@ -19,7 +19,7 @@ export default function Success() {
             </Wrapper>
             <Wrapper>
                 <h6>Ingressos</h6>
-                {location.state.seatsName.map(value => <p>Assento {value}</p>)}
+                <p>{location.state.seatsName.map(value => <p>Assento {value}</p>)}</p>
             </Wrapper>
             <Wrapper>
                 <h6>Comprador</h6>
@@ -32,7 +32,7 @@ export default function Success() {
                     <button>Voltar pra Home</button>
                 </Button>
             </Link>
-       </>
+       </Container>
     );
 }
 
@@ -67,8 +67,9 @@ const Button = styled.div`
     }
 `
 const Wrapper = styled.div`
-    height: 110px;
+    height: auto;
     margin-left: 28px;
+    margin-bottom: 24px;
 
     h6 {
         font-family: 'Roboto', sans-serif;
@@ -83,5 +84,12 @@ const Wrapper = styled.div`
         font-weight: 400;
         font-size: 22px;
         color: #293845;
+        line-height: 1.5;
+        margin: 4px 0;
     }
+`
+
+const Container = styled.div`
+    height: 100%;
+    width: 100%;
 `
