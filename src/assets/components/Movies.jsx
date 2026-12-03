@@ -55,6 +55,7 @@ const List = styled.ul`
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
+    padding-bottom: 50px;
     
     li {
         display: flex;

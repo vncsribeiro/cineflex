@@ -13,8 +13,9 @@ export default function Seats() {
     const [seats, setSeats] = useState([]);
     const [seatsSelected, setSeatsSelected] = useState([]);
     const [poster, setPoster] = useState(null);
-
     
+    const ids = seatsSelected.map(value => value.id);
+    const seatsName = seatsSelected.map(value => value.name);
 
     useEffect(() => {
         const promise = axios.get(`${URL}/${idSession}/seats`)
@@ -27,10 +28,10 @@ export default function Seats() {
     }, []);
 
 
-   
+   console.log(poster)
 
     return (
-        <>
+        <PageContainer>
             <Title>
                 <h1>Selecione o(s) assento(s)</h1>
             </Title>
@@ -60,7 +61,16 @@ export default function Seats() {
                 </div>
             </Wrapper>
 
-            <Forms />
+            {poster && (
+                <Forms 
+                    ids={ids} 
+                    title={poster.movie.title}    
+                    date={poster.day.date}      
+                    time={poster.name}
+                    seatsName={seatsName}
+                />
+            )}
+
             {poster && (
                 <Footer 
                     posterURL={poster.movie.posterURL} 
@@ -70,10 +80,13 @@ export default function Seats() {
                 />
             )}
 
-        </>
+        </PageContainer>
     );
 }
 
+const PageContainer = styled.div`
+    padding-bottom: 140px; 
+`;
 
 const Title = styled.div`
     width: 100%;
